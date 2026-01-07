@@ -1,10 +1,12 @@
-from eth_wallet_generator import generate_eth_wallet, generate_multiple_wallets
-from bloom_with_map import BloomFilterWithMap
-import time
 import json
-from datetime import datetime
 import os
 import sys
+import time
+from datetime import datetime
+
+from bloom_with_map import BloomFilterWithMap
+from pk_gen.eth_wallet_generator import generate_multiple_wallets
+
 
 class WalletCollisionChecker:
     def __init__(self, bloom_filter_path: str, output_dir: str = "collisions"):

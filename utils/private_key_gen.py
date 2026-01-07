@@ -1,10 +1,8 @@
-import os
 import hashlib
-import ecdsa
-import base58
-import requests
-import bech32
 import secrets  # 更安全的随机数生成
+
+import base58
+
 
 def gen_private_key_wif(network='test'):
     """

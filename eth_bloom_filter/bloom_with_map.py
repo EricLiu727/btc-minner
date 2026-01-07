@@ -1,8 +1,9 @@
 import math
+import pickle
+
 import mmh3
 from bitarray import bitarray
-import pickle
-from collections import defaultdict
+
 
 class BloomFilterWithMap:
     def __init__(self, n, fp_rate):

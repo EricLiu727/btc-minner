@@ -1,9 +1,12 @@
-from bitcoinlib.wallets import Wallet
-from bitcoinlib.transactions import Transaction
-from bitcoinlib.keys import Key
 import requests
+from bitcoinlib.keys import Key
+from bitcoinlib.transactions import Transaction
+from bitcoinlib.wallets import Wallet
+
 from utils.private_key_gen import gen_private_key_wif
-from utils.wallet_generator import generate_bitcoin_address
+from utils.wallet_gen_self import generate_bitcoin_address
+
+
 def create_test_transaction(from_wif, from_address, to_address, amount_btc, address_type='legacy'):
     """
     创建测试网络比特币转账交易

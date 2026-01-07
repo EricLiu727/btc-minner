@@ -1,14 +1,17 @@
-import hashlib
-import ecdsa
-import base58
-import requests
 import multiprocessing
 from multiprocessing import Pool
 import time
-import os
-from utils.wallet_generator import generate_bitcoin_address
-from utils.balance_check import get_balance
+from utils.wallet_gen_self import generate_bitcoin_address
+from utils.balance_check_by_api import get_balance
 from utils.private_key_gen import gen_private_key_wif
+import multiprocessing
+import time
+from multiprocessing import Pool
+
+from utils.balance_check_by_api import get_balance
+from utils.private_key_gen import gen_private_key_wif
+from utils.wallet_gen_self import generate_bitcoin_address
+
 
 def generate_single_address():
     """生成单个比特币地址和私钥"""
@@ -28,6 +31,9 @@ def generate_single_address():
         print(f"生成地址时出错: {e}")
         return None
 
+def generate_address_task(_):
+    return generate_single_address()
+
 def generate_addresses_multicore(num_addresses):
     """多核并行生成比特币地址"""
     # 获取CPU核心数
@@ -35,41 +41,29 @@ def generate_addresses_multicore(num_addresses):
     # 创建进程池
     with Pool(processes=cpu_count) as pool:
         # 并行生成地址，过滤掉None结果
-        wallets = [w for w in pool.map(lambda x: generate_single_address(), range(num_addresses)) if w is not None]
+        wallets = [w for w in pool.map(generate_address_task, range(num_addresses)) if w is not None]
     return wallets
 
-def check_balance_multicore(wallets, batch_size=10):
-    """多核并行检查余额"""
-    def check_wallet_batch(wallet_batch):
-        results = []
-        for wallet in wallet_batch:
-            try:
-                balance = get_balance(wallet['address'], 'main')
-                results.append({
-                    'address': wallet['address'],
-                    'balance': balance,
-                    'private_key': wallet['private_key']
-                })
-            except Exception as e:
-                print(f"检查地址 {wallet['address']} 时出错: {e}")
-                # 即使检查失败也返回结果，余额设为-1表示检查失败
-                results.append({
-                    'address': wallet['address'],
-                    'balance': -1,
-                    'private_key': wallet['private_key']
-                })
-        return results
 
-    # 将钱包分成多个批次
-    wallet_batches = [wallets[i:i + batch_size] for i in range(0, len(wallets), batch_size)]
-    
-    # 使用进程池并行处理
-    with Pool(processes=multiprocessing.cpu_count()) as pool:
-        results = pool.map(check_wallet_batch, wallet_batches)
-    
-    # 合并结果
-    flat_results = [item for batch in results for item in batch]
-    return flat_results
+def check_wallet_batch(wallet_batch):
+    results = []
+    for wallet in wallet_batch:
+        try:
+            balance = get_balance(wallet['address'], 'main')
+            results.append({
+                'address': wallet['address'],
+                'balance': balance,
+                'private_key': wallet['private_key']
+            })
+        except Exception as e:
+            print(f"检查地址 {wallet['address']} 时出错: {e}")
+            # 即使检查失败也返回结果，余额设为-1表示检查失败
+            results.append({
+                'address': wallet['address'],
+                'balance': -1,
+                'private_key': wallet['private_key']
+            })
+    return results
 
 if __name__ == "__main__":
     # 设置要生成的地址数量
@@ -89,7 +83,7 @@ if __name__ == "__main__":
     
     # 检查余额
     print("开始检查地址余额...")
-    results = check_balance_multicore(wallets)
+    results = check_wallet_batch(wallets)
     
     # 计算总耗时
     total_time = time.time() - start_time

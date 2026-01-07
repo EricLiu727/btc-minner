@@ -1,6 +1,8 @@
-from eth_account import Account
 import secrets
 from typing import Tuple
+
+from eth_account import Account
+
 
 def generate_eth_wallet() -> Tuple[str, str]:
     """

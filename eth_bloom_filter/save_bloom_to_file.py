@@ -1,6 +1,8 @@
-import os
 import glob
+import os
+
 from bloom import BloomFilter
+
 
 def process_directory(data_dir, save_dir, bloom_filter):
     """

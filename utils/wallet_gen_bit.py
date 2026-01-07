@@ -1,9 +1,6 @@
-from bit import PrivateKeyTestnet
-import hashlib
-import base58
 from bit import Key
-from bit.format import verify_sig
-import hashlib
+from bit import PrivateKeyTestnet
+
 
 def gen_addresses(private_key_wif, network='test'):
     """
@@ -14,8 +11,8 @@ def gen_addresses(private_key_wif, network='test'):
     # bit 库生成的地址
     addresses_map = {
         'legacy': key.address,                    # 1开头
-        # 'p2sh-segwit': key.segwit_address,       # 3开头
-        # 'bech32': key.segwit_address             # bc1开头
+        'p2sh-segwit': key.segwit_address,       # 3开头
+        'bech32': key.segwit_address             # bc1开头
     }
 
     res = {

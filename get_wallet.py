@@ -1,27 +1,8 @@
-import hashlib
-import ecdsa
-import base58
-import requests
-import bech32
-import os
-from utils.balance_check import get_balance
-from utils.wallet_generator import generate_bitcoin_address
-from utils.wallet_gen_bit import gen_addresses
+from utils.balance_check_by_api import get_balance
 from utils.private_key_gen import gen_private_key_wif
+from utils.wallet_gen_bit import gen_addresses
 
 address_types = ['legacy', 'p2sh-segwit', 'bech32']
-
-def print_security_warning():
-    """打印安全警告"""
-    print("=" * 60)
-    print("🔒 安全警告 / SECURITY WARNING")
-    print("=" * 60)
-    print("⚠️  私钥是您比特币资产的唯一凭证!")
-    print("⚠️  请务必安全保存私钥，不要泄露给他人!")
-    print("⚠️  建议在离线环境中生成和使用私钥!")
-    print("⚠️  本工具仅供学习和测试用途!")
-    print("=" * 60)
-    print()
 
 # 使用示例
 def get_wallet(network='test'):
@@ -32,7 +13,6 @@ def get_wallet(network='test'):
         network (str): 'test' 为测试网络, 'main' 为主网络
     """
     try:
-        print_security_warning()
         
         print(f"正在生成 {network} 网络钱包...")
         

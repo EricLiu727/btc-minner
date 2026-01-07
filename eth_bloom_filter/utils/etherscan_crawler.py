@@ -1,10 +1,12 @@
+import os
+import random
+import time
+from datetime import datetime
+
+import pandas as pd
 import requests
 from bs4 import BeautifulSoup
-import pandas as pd
-import time
-import random
-from datetime import datetime
-import os
+
 
 class EtherscanCrawler:
     def __init__(self):

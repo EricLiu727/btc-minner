@@ -1,7 +1,8 @@
-import os
 import glob
-from bloom_with_map import BloomFilterWithMap
+import os
 import sys
+
+from bloom_with_map import BloomFilterWithMap
 
 
 def process_directory(data_dir, save_dir, save_name, bloom_filter):

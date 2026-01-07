@@ -1,9 +1,8 @@
 import hashlib
-import ecdsa
+
 import base58
-import requests
 import bech32
-import os
+import ecdsa
 
 address_types = ['legacy', 'p2sh-segwit', 'bech32']
 

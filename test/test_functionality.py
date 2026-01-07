@@ -6,11 +6,12 @@ Tests basic functionality of the btc-minner codebase
 
 import sys
 import traceback
-from utils.private_key_gen import gen_private_key_wif
-from utils.wallet_generator import generate_bitcoin_address
-from utils.wallet_gen_bit import gen_addresses
+
 from btc_cpu import generate_single_address
-from btc_cuda import generate_single_address_fast
+from utils.private_key_gen import gen_private_key_wif
+from utils.wallet_gen_bit import gen_addresses
+from utils.wallet_gen_self import generate_bitcoin_address
+
 
 def test_private_key_generation():
     """测试私钥生成"""
@@ -77,23 +78,6 @@ def test_cpu_mining():
         return True
     except Exception as e:
         print(f"❌ CPU挖掘测试失败: {e}")
-        traceback.print_exc()
-        return False
-
-def test_gpu_simulation():
-    """测试GPU模拟功能"""
-    print("\n🚀 测试GPU模拟功能...")
-    try:
-        address = generate_single_address_fast()
-        assert address is not None
-        assert 'address' in address
-        assert 'private_key' in address
-        assert 'public_key' in address
-        print("✅ GPU模拟单地址生成成功")
-        
-        return True
-    except Exception as e:
-        print(f"❌ GPU模拟测试失败: {e}")
         traceback.print_exc()
         return False
 

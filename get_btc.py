@@ -1,5 +1,6 @@
-from get_wallet import get_wallet
 import time  # 添加 time 模块导入
+
+from get_wallet import get_wallet
 
 if __name__ == "__main__":
     while(True):

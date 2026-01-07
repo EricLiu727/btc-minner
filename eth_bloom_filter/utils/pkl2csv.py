@@ -1,6 +1,7 @@
-import pickle
-import os
 import glob
+import os
+import pickle
+
 
 def load_pkl_file(file_path):
     """
